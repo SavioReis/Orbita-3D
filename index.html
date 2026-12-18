@@ -1,0 +1,31 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Órbita 3D • Atlas do Sistema Solar</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="cinema.css"></head>
+<body><canvas id="stars"></canvas>
+<header><button class="brand" aria-label="Órbita, início"><svg viewBox="0 0 54 44" width="51" height="44" fill="none" stroke="currentColor"><circle cx="27" cy="22" r="16" stroke-width="4"/><ellipse cx="27" cy="22" rx="28" ry="6" transform="rotate(-34 27 22)" stroke-width="2.5"/></svg>ÓRBITA</button>
+<nav><button>Explorar</button><button>Mapa orbital</button><button>Comparar</button><button id="movie">Cinema</button><button id="pilot">Cockpit</button></nav>
+<div class="tools"><button id="sound" aria-label="Som ambiente" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 11v2m4-6v10m4-14v18m4-14v10m4-12v14m4-9v4"/></svg></button>
+<button id="full" aria-label="Tela cheia"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/></svg></button></div></header>
+<main>
+<section id="explore"><div class="stage"><div id="scene"><canvas id="space" aria-label="Modelo 3D interativo. Arraste para girar e use a roda para aproximar."></canvas><div class="readout">ARRASTE PARA GIRAR <output></output></div><div class="panel"><button id="minus" aria-label="Afastar">−</button><button id="reset" title="Restaurar câmera">1.0×</button><button id="plus" aria-label="Aproximar">+</button><button id="spin" aria-label="Pausar rotação"></button><button id="scan" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 2 22 7 22 17 12 22 2 17 2 7Z M2 7 12 12 22 7M12 12V22"/></svg>Holograma</button><button id="photo" title="Baixar PNG de 3840 × 2160"><svg viewBox="0 0 24 24"><path d="M3 6h4l2-3h6l2 3h4v14H3Z"/><circle cx="12" cy="13" r="4"/></svg><span>Foto 4K</span></button></div></div>
+<article aria-live="polite"><div class="tag"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><ellipse cx="12" cy="12" rx="12" ry="3" transform="rotate(-35 12 12)"/></svg><span id="kind"></span></div>
+<h1></h1><p id="summary"></p>
+<button class="cta" id="details"><svg viewBox="0 0 24 24"><path d="M3 8V4h5m8 0h5v4M3 16v4h5m8 0h5v-4"/><circle cx="12" cy="12" r="4"/></svg>Ver detalhes</button><button id="travel" class="cta"><svg viewBox="0 0 24 24"><path d="M4 8h4M1 12h6m-3 4h4M11 5l10 7-10 7z"/></svg>Viajar</button></article></div>
+<div class="dock"><button id="prev" aria-label="Planeta anterior"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button><div id="planets"></div><button id="next" aria-label="Próximo planeta"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button></div></section>
+<section id="map" hidden><h2>Mapa orbital</h2><p>Selecione um planeta para explorá-lo. Órbitas ilustrativas, sem escala.</p><div id="orbits"><div id="sun"></div></div><button id="pause">Pausar movimento</button></section>
+<section id="compare" hidden><h2>Comparar planetas</h2><div id="pair"></div><div id="table"></div></section>
+</main>
+<dialog><button id="close" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button><div id="info"></div><small class="license">Mapas adaptados de <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></small></dialog>
+<script src="app.js"></script><script src="surface.js"></script><script src="hd.js"></script><script src="frontier.js"></script><script src="space.js"></script><div id="flight" hidden><canvas></canvas><strong></strong><button>Pular viagem</button></div><script src="flight.js"></script>
+<div id="voyage" hidden role="dialog" aria-modal="true" aria-label="Viagem espacial">
+<canvas id="universe"></canvas>
+<div class="command">
+<select id="destination" aria-label="Destino"></select>
+<button id="free" aria-pressed="false">Voo livre</button><button id="freeze">Pausar</button><button id="music">Som ligado</button><button id="voice">Voz ligada</button><button id="leave">Sair</button>
+</div>
+<div id="instruments">
+<div id="aim"></div><div id="report" hidden></div>
+<div id="guide">Arraste para olhar • W/S para voar • A/D para deslocar</div>
+<div id="deck"><button id="brake">Recuar</button><button id="boost">Avançar</button><button id="lock">Centralizar</button><button id="radar">Scanner</button><button id="land">Superfície</button></div>
+</div>
+<div id="timeline"><div></div></div>
+</div>
+<script src="audio.js"></script><script src="effects.js"></script><script src="cinema.js"></script></body></html>

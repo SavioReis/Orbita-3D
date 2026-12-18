@@ -1,0 +1,32 @@
+nav{gap:clamp(14px,2.3vw,38px)}
+#movie,#pilot{color:var(--accent);gap:7px}
+#movie:before{content:"";width:0;height:0;border:6px solid transparent;border-left:9px solid;border-right:0}
+#stars{background:linear-gradient(100deg,#03060cef,#02080e8c),url(sky.webp) center/cover}
+#voyage{position:fixed;inset:0;z-index:100;background:black;color:#effffb;isolation:isolate;overflow:hidden;touch-action:none}
+#universe{width:100%;height:100%;display:block;cursor:grab}
+#universe:active{cursor:grabbing}
+.command,#deck,#guide,#report,#timeline,#aim{position:absolute}
+.command,#deck{display:flex;align-items:center;justify-content:center;gap:8px;left:0;width:100%;padding:0 10px;flex-wrap:wrap}
+.command{top:max(env(safe-area-inset-top),3%);transition:opacity .4s}
+#deck{bottom:5%}
+#voyage button,#destination{background:#05111be6;border:1px solid #c0faff52;font-size:14px;padding:11px 17px;border-radius:30px;backdrop-filter:blur(10px)}
+#destination{appearance:auto;width:auto;color:#92ffef}
+#voyage button:hover,#voyage button:active,#voyage button[aria-pressed=true]{background:#8af4df;color:#061d25}
+#movie:hover,#pilot:hover{color:white}
+#guide,#report{left:50%;transform:translateX(-50%);text-align:center;background:#02121cdc;border:1px solid #77e4ff42;padding:10px 16px;border-radius:14px;color:#a1f8f1;font:14px/1.5 monospace;width:max-content;max-width:92vw;pointer-events:none}
+#guide{bottom:16%}#report{top:18%;border-radius:4px;letter-spacing:.05em}
+#aim{top:50%;left:50%;width:44px;height:44px;border-radius:50%;border:1px dashed #98ffebcc;transform:translate(-50%,-50%);pointer-events:none}
+#aim:after{content:"";position:absolute;inset:47%;background:#fff}
+#voyage.film :is(#instruments,#voice),#voyage.manual :is(#timeline,#freeze){display:none}
+#voyage.quiet .command,#voyage.quiet #timeline{opacity:0;pointer-events:none}
+#voyage.quiet canvas{cursor:none}
+#timeline{bottom:4%;left:10%;width:80%;background:#fff3;height:2px;transition:.4s}
+#timeline div{height:100%;background:#9efbe4;transform-origin:left}
+@media(min-width:761px) and (max-width:990px){.brand{font-size:1rem;gap:5px}.brand svg{width:34px}nav{left:51%;gap:12px}nav button{font-size:14px}.tools{gap:5px}.tools button{width:36px;height:36px}}
+@media(max-width:760px){nav{gap:0;justify-content:space-between}nav button{font-size:clamp(11px,3.25vw,15px)}#movie:before{display:none}header{margin:0 3%}#voyage button,#destination{font-size:13px;padding:9px 11px}.command,#deck{gap:5px}.command{top:2%}#guide{bottom:19%;font-size:12px}#report{top:20%}#deck{bottom:3%}}
+@media(max-height:520px){#guide{display:none}#report{top:23%}#deck{bottom:2%}}
+.film #free{display:none}
+#voyage.free #land{display:none!important}
+#voyage.free #guide{color:#a6ffed}
+#voyage #destination{max-width:180px}
+@media(max-width:760px){#voyage #destination{max-width:142px}#voyage #report{top:21%}#guide{max-width:89vw}#voyage button,#voyage #destination{padding:9px 10px}}
